@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>From your soulmate hamoody🫰❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #ffe4ec 0%, #f8d8f0 45%, #e5d4ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --primary: #d63384;
+      --primary-dark: #a61e63;
+      --secondary: #7b4bb7;
+      --text-main: #3c223c;
+      --text-muted: #6e4e6e;
+      --shadow: 0 14px 35px rgba(182, 72, 134, 0.16);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Background Hearts */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.4; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Persistent Top Signature */
+    .top-signature {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 18px 16px 6px;
+      font-family: 'Playfair Display', 'Cairo', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+      direction: ltr;
+    }
+
+    .sub-header {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 3rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .lock-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+    }
+
+    .lock-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #f2b5d4;
+      background: rgba(255, 255, 255, 0.92);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .pass-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.14);
+    }
+
+    .btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.28);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      min-height: 24px;
+      color: #c9184a;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .shake {
+      animation: shakeAnim 0.42s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Main Content Container */
+    #main-content {
+      display: none;
+      position: relative;
+      z-index: 5;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 6px 16px 60px;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* 1. Love Letter */
+    .love-letter-text {
+      font-size: 1.03rem;
+      line-height: 1.95;
+      color: var(--text-main);
+      text-align: center;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    /* 2. Mystery Box */
+    .mystery-stage {
+      text-align: center;
+      padding: 8px 0;
+    }
+
+    .gift-box-icon {
+      font-size: 4rem;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.25s;
+      user-select: none;
+    }
+
+    .gift-box-icon:hover {
+      transform: scale(1.08);
+    }
+
+    .gift-wobble {
+      animation: wobbleBox 0.55s infinite ease-in-out;
+    }
+    @keyframes wobbleBox {
+      0%, 100% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-10deg) scale(1.12); }
+      50% { transform: rotate(10deg) scale(1.12); }
+      75% { transform: rotate(-6deg) scale(1.08); }
+    }
+
+    .countdown-pill {
+      display: none;
+      margin: 12px auto 0;
+      padding: 10px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #f4b8d8;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.05rem;
+      max-width: 310px;
+    }
+
+    .teaser-text {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.05rem;
+      color: #c9184a;
+      font-weight: 800;
+    }
+
+    .mystery-reward-card {
+      display: none;
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff0f6, #f3e8ff);
+      border: 2px solid #f5b7d6;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .reward-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 6px;
+    }
+
+    .reward-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .reward-desc {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Fullscreen Emoji Burst Overlay */
+    #burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .burst-item {
+      position: fixed;
+      font-size: 2.2rem;
+      user-select: none;
+      animation: burstFly 2.4s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translateY(-88vh) scale(1.35) rotate(32deg); opacity: 0; }
+    }
+
+    /* 3. Moon Card */
+    .moon-secret {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2b193d, #4c2a6b);
+      color: #fff;
+      text-align: center;
+      line-height: 1.9;
+      font-size: 1.02rem;
+      box-shadow: 0 10px 25px rgba(43, 25, 61, 0.25);
+      animation: popIn 0.45s ease;
+    }
+
+    /* 4. Catch the Hearts Game */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .wind-indicator {
+      display: none;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #6d28d9;
+      background: #ede9fe;
+      padding: 5px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    #hearts-canvas {
+      width: 100%;
+      height: 350px;
+      background: linear-gradient(180deg, #fff5f9 0%, #f5ebff 100%);
+      border-radius: 18px;
+      border: 2px solid #f4bdd9;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .game-controls-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 11px 14px;
+      border: 2px solid #eb9ac4;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .game-status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff0f6;
+      border: 2px solid #f783ac;
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+    }
+
+    /* 5. Photo Jigsaw Puzzle */
+    .puzzle-ribbon {
+      display: inline-block;
+      margin: 0 auto 10px;
+      padding: 6px 22px;
+      background: linear-gradient(135deg, #ffd6e7, #f3d9fa);
+      border: 1.5px solid #f3a6c8;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .puzzle-stats {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .puzzle-board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #f2b5d4;
+      background: #fff8fb;
+      box-shadow: 0 8px 22px rgba(182, 72, 134, 0.15);
+    }
+
+    .puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      gap: 2px;
+      background: #f5c2dc;
+    }
+
+    .puzzle-tile {
+      width: 100%;
+      height: 100%;
+      background-size: 300% 300%;
+      cursor: pointer;
+      transition: transform 0.16s, box-shadow 0.16s;
+      position: relative;
+      user-select: none;
+    }
+
+    .puzzle-tile.selected {
+      transform: scale(0.93);
+      box-shadow: inset 0 0 0 4px #ec4899, 0 0 14px rgba(236, 72, 153, 0.6);
+      z-index: 2;
+    }
+
+    .puzzle-tile.correct-glow {
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+
+    #puzzle-preview-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 5;
+      border-radius: 14px;
+    }
+
+    .puzzle-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+      margin: 14px auto 0;
+    }
+
+    /* 6. Tic-Tac-Toe (X O) */
+    .xo-scoreboard {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 10px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .xo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 290px;
+      margin: 0 auto;
+    }
+
+    .xo-cell {
+      aspect-ratio: 1 / 1;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #f2b5d4;
+      border-radius: 18px;
+      font-size: 2.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .xo-cell:active {
+      transform: scale(0.94);
+    }
+
+    .xo-cell.x-mark {
+      color: #d63384;
+    }
+
+    .xo-cell.o-mark {
+      color: #7b4bb7;
+    }
+
+    .xo-cell.win-cell {
+      background: #ffe0f0;
+      border-color: #d63384;
+      transform: scale(1.04);
+    }
+
+    .xo-status {
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 12px;
+      min-height: 26px;
+      font-size: 1.02rem;
+    }
+
+    /* 7. YouTube Reel Link */
+    .reel-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 15px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .reel-link-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 8. Live Elapsed Timer (Days / Hours / Minutes / Seconds ONLY) */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #f3b8d6;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-val {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="floating-hearts"></div>
+  <div id="burst-layer"></div>
+
+  <div class="top-signature">From your soulmate hamoody🫰❤️</div>
+  <div class="sub-header">Your favorite place</div>
+
+  <!-- LOCK SCREEN -->
+  <section id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-icon">🔐💖</div>
+      <h1 class="lock-title">مفاجأة صغيرة ليكي يا بطيخة</h1>
+      <p class="lock-desc">اكتبي الباسورد عشان تدخلي مكانك المفضل ✨</p>
+      <input type="password" id="main-pass" class="pass-input" placeholder="•••••••" inputmode="numeric" />
+      <button class="btn-primary" onclick="checkMainPass()">افتحي يا قمر 🫰❤️</button>
+      <div class="error-msg" id="main-error"></div>
+    </div>
+  </section>
+
+  <!-- MAIN UNLOCKED CONTENT -->
+  <main id="main-content">
+
+    <!-- 1. Love Letter -->
+    <section class="card">
+      <h2 class="card-title">رسالة ليكي 💌</h2>
+      <p class="love-letter-text">
+        من أول يوم اتقابلنا فيه وحياتي بقى ليها طعم ولون مختلف تماماً. وجودك جنبي هو أكتر حاجة بتطمني وبتفرح قلبي في الدنيا كلها. مهما اتكلمت عمري ما هقدر أوصف قد إيه بحبك وقد إيه إنتي أغلى نعمة ربنا رزقني بيها.. ربنا يخليكي ليا وميحرمنيش من ضحكتك أبداً 🫂❤️
+      </p>
+    </section>
+
+    <!-- 2. Mystery Box -->
+    <section class="card">
+      <h2 class="card-title">صندوق المفاجآت 🎁</h2>
+      <div class="mystery-stage">
+        <div class="gift-box-icon" id="gift-box" onclick="triggerMysteryBox()">🎁</div>
+        <p style="margin: 6px 0 0; font-size: 0.92rem; color: var(--text-muted); font-weight: 600;">
+          اضغطي على الصندوق وشوفي هيطلعلك إيه ✨
+        </p>
+        <div class="countdown-pill" id="mystery-countdown">
+          <span id="countdown-num">جاري تجهيز المفاجأة... 10</span>
+          <span class="teaser-text" id="countdown-teaser"></span>
+        </div>
+        <div class="mystery-reward-card" id="mystery-reward">
+          <div class="reward-emoji" id="reward-emoji">🫂</div>
+          <div class="reward-title" id="reward-title">حضن كبيييير أوي!</div>
+          <div class="reward-desc" id="reward-desc">حضن دافي يطمن قلبك ويقولك إني جنبك دايماً 🫂🤍</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Moon Card -->
+    <section class="card">
+      <h2 class="card-title">كارت القمر 🌙✨</h2>
+      <p style="text-align:center; margin:0 0 12px; color:var(--text-muted); font-size:0.95rem; font-weight:600;">
+        اكتبي الكلمة السرية بتاعتنا عشان تشوفي رسالة القمر 💫
+      </p>
+      <input type="text" id="moon-pass" class="pass-input" placeholder="اكتبي الكلمة السرية هنا..." />
+      <button class="btn-primary" onclick="checkMoonPass()">افتحي رسالة القمر 🌙</button>
+      <div class="error-msg" id="moon-error"></div>
+      <div class="moon-secret" id="moon-secret">
+        🌙✨ زي ما القمر بينوّر الليل مهما كان ضلمة، إنتي بتنوري أيامي وقلبي بوجودك. إنتي مش بس حبيبتي، إنتي توأم روحي وأجمل صدفة حصلتلي في عمري كله 💖🫰
+      </div>
+    </section>
+
+    <!-- 4. Catch the Hearts Game -->
+    <section class="card">
+      <h2 class="card-title">صيد القلوب 💕</h2>
+      <div class="game-hud">
+        <span>المستوى: <strong id="game-level">1</strong>/3</span>
+        <span>النقاط: <strong id="game-score">0</strong>/<strong id="game-target">12</strong></span>
+        <span id="game-lives">❤️❤️❤️</span>
+        <span id="combo-badge" style="color:#d63384;">×1</span>
+      </div>
+      <div class="wind-indicator" id="wind-indicator">🌬️ خلي بالك! في رياح قوية في المستوى ده</div>
+      <canvas id="hearts-canvas" width="460" height="350"></canvas>
+      <div class="game-controls-row">
+        <button class="btn-primary" style="margin-top:0; flex:1;" id="start-hearts-btn" onclick="startHeartsGame()">ابدئي اللعب 🎮</button>
+      </div>
+      <div class="game-status-banner" id="hearts-banner"></div>
+    </section>
+
+    <!-- 5. Photo Jigsaw Puzzle -->
+    <section class="card" style="text-align:center;">
+      <h2 class="card-title">بازل القلوب ✨</h2>
+      <div class="puzzle-ribbon">ركّبي البازل يا بطيخة 🧩🍉</div>
+      <div class="puzzle-stats" id="puzzle-stats">0% مكتمل • قطع متبقية: 9</div>
+      <div class="puzzle-board-wrap">
+        <div class="puzzle-grid" id="puzzle-grid"></div>
+        <div id="puzzle-preview-overlay"></div>
+      </div>
+      <div class="puzzle-actions">
+        <button class="btn-secondary" onclick="initPuzzle()">🔄 إعادة اللعب</button>
+        <button class="btn-secondary" onmousedown="togglePuzzlePreview(true)" onmouseup="togglePuzzlePreview(false)" onmouseleave="togglePuzzlePreview(false)" ontouchstart="togglePuzzlePreview(true)" ontouchend="togglePuzzlePreview(false)">👁️ إظهار الصورة الأصلية (اضغطي مطولاً)</button>
+      </div>
+      <div class="game-status-banner" id="puzzle-banner"></div>
+    </section>
+
+    <!-- 6. Tic-Tac-Toe (X O) -->
+    <section class="card">
+      <h2 class="card-title">لعبة X O ❌⭕</h2>
+      <div class="xo-scoreboard">
+        <span>إنتي (❌): <strong id="xo-player-score">0</strong></span>
+        <span>حمودي (⭕): <strong id="xo-ai-score">0</strong></span>
+      </div>
+      <div class="xo-grid" id="xo-grid"></div>
+      <div class="xo-status" id="xo-status">دورك يا بطيخة! اختاري مربع ✨</div>
+      <button class="btn-secondary" style="width:100%; margin-top:12px;" onclick="resetXO()">🔄 جولة جديدة</button>
+    </section>
+
+    <!-- 7. YouTube Reel Link -->
+    <section class="card" style="text-align:center;">
+      <h2 class="card-title">ذكرى يوم ما اتقابلنا 🎬❤️</h2>
+      <p style="margin:0 0 14px; color:var(--text-muted); font-size:0.95rem; font-weight:600;">
+        أحلى يوم في حياتي كلها.. شوفي الفيديو ده 👇
+      </p>
+      <a class="reel-link-btn" href="https://youtube.com/shorts/lL0ArnA99zY?si=_xuhw_TzoTVjodJM" target="_blank" rel="noopener noreferrer">
+        <span>▶️ افتحي ريل يوم ما اتقابلنا</span>
+      </a>
+    </section>
+
+    <!-- 8. Live Elapsed Timer (Days, Hours, Minutes, Seconds ONLY) -->
+    <section class="card">
+      <h2 class="card-title">مع بعض بقالنا ⏳❤️</h2>
+      <p style="text-align:center; margin:0 0 10px; color:var(--text-muted); font-size:0.92rem; font-weight:600;">
+        من يوم 6 فبراير 2026 وكل ثانية معاكي أحلى من اللي قبلها
+      </p>
+      <div class="timer-grid">
+        <div class="time-box">
+          <span class="time-val" id="t-days">0</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="t-hours">0</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="t-mins">0</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="t-secs">0</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ========================
+       1. FLOATING HEARTS BG
+       ======================== */
+    (function initBgHearts() {
+      const container = document.getElementById('floating-hearts');
+      const emojis = ['❤️', '💖', '💕', '🌸', '✨', '💗'];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement('span');
+        span.className = 'bg-heart';
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = Math.random() * 100 + '%';
+        span.style.animationDuration = (7 + Math.random() * 7) + 's';
+        span.style.animationDelay = (Math.random() * 6) + 's';
+        span.style.fontSize = (16 + Math.random() * 14) + 'px';
+        container.appendChild(span);
+      }
+    })();
+
+    /* ========================
+       2. WEB AUDIO SOUND EFFECTS
+       ======================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(freqs = [523.25, 659.25, 783.99], duration = 0.22) {
+      try {
+        const ctx = getAudioCtx();
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + duration);
+        });
+      } catch (e) {}
+    }
+
+    function playKissSound() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        // Soft pop + rising sweet chime for kiss effect
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.26);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.29);
+        setTimeout(() => playChime([659.25, 880, 1046.5], 0.25), 160);
+      } catch (e) {}
+    }
+
+    /* ========================
+       3. PASSCODE LOCK & MOON CARD
+       ======================== */
+    function triggerError(inputEl, cardEl, msgEl) {
+      msgEl.textContent = "جربى تاني يا بطيخه 😂🍉";
+      cardEl.classList.remove('shake');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('shake');
+      playChime([240, 190], 0.2);
+    }
+
+    function checkMainPass() {
+      const input = document.getElementById('main-pass');
+      const err = document.getElementById('main-error');
+      const card = document.getElementById('lock-card');
+      if (input.value.trim() === '2732026') {
+        err.textContent = '';
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.3);
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+        initPuzzle();
+        resetXO();
+      } else {
+        triggerError(input, card, err);
+      }
+    }
+
+    document.getElementById('main-pass').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkMainPass();
+    });
+
+    function checkMoonPass() {
+      const input = document.getElementById('moon-pass');
+      const err = document.getElementById('moon-error');
+      const secret = document.getElementById('moon-secret');
+      if (input.value.trim().toLowerCase() === 'soulmate') {
+        err.textContent = '';
+        secret.style.display = 'block';
+        playChime([587.33, 739.99, 880], 0.3);
+        spawnBurst(['🌙', '✨', '💖', '🫰'], 24);
+      } else {
+        triggerError(input, input.parentElement, err);
+      }
+    }
+
+    document.getElementById('moon-pass').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkMoonPass();
+    });
+
+    /* ========================
+       4. MYSTERY BOX (3 CLASSIC REWARDS + 10s TEASER)
+       ======================== */
+    const mysteryRewards = [
+      {
+        id: 'hug',
+        emoji: '🫂🤍',
+        title: 'أكبر حضن في الدنيا ليكي!',
+        desc: 'حضن دافي يطمن قلبك ويقولك إني دايماً سندك وجنبك مهما حصل 🫂❤️🥰',
+        burst: ['🫂', '🤍', '🥰', '💞', '✨'],
+        sound: () => playChime([440, 554.37, 659.25], 0.35)
+      },
+      {
+        id: 'kiss',
+        emoji: '😘💋',
+        title: 'بوسة كبيرة لأحلى بطيخة!',
+        desc: 'موااااه 😘💋 ربنا يخليكي ليا يا أجمل وأحن بنت في الدنيا 💖😍',
+        burst: ['😘', '💋', '💖', '😍', '💕'],
+        sound: () => playKissSound()
+      },
+      {
+        id: 'hearts',
+        emoji: '💖💘💝',
+        title: 'شلال قلوب لعيونك!',
+        desc: 'كل القلوب دي بتحبك وبتتمنالك تفضلي مبسوطة وبتضحكي على طول ❤️💗💓💕💘',
+        burst: ['❤️', '💖', '💕', '💗', '💓', '💘', '💝'],
+        sound: () => playChime([523.25, 659.25, 783.99, 1046.5], 0.3)
+      }
+    ];
+
+    let mysteryDeck = [];
+    let mysteryBusy = false;
+
+    function nextMysteryReward() {
+      if (mysteryDeck.length === 0) {
+        mysteryDeck = [...mysteryRewards].sort(() => Math.random() - 0.5);
+      }
+      return mysteryDeck.pop();
+    }
+
+    function spawnBurst(emojis, count = 36) {
+      const layer = document.getElementById('burst-layer');
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-item';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (5 + Math.random() * 90) + 'vw';
+        el.style.bottom = (-10 - Math.random() * 15) + 'vh';
+        el.style.animationDuration = (1.8 + Math.random() * 1.1) + 's';
+        el.style.animationDelay = (Math.random() * 0.45) + 's';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function triggerMysteryBox() {
+      if (mysteryBusy) return;
+      mysteryBusy = true;
+
+      const box = document.getElementById('gift-box');
+      const pill = document.getElementById('mystery-countdown');
+      const numEl = document.getElementById('countdown-num');
+      const teaserEl = document.getElementById('countdown-teaser');
+      const rewardCard = document.getElementById('mystery-reward');
+
+      rewardCard.style.display = 'none';
+      box.classList.add('gift-wobble');
+      pill.style.display = 'block';
+      teaserEl.textContent = '';
+
+      let sec = 10;
+      numEl.textContent = `افتح يا سمسم... ${sec} ثواني ✨`;
+      playChime([440], 0.1);
+
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          numEl.textContent = `افتح يا سمسم... ${sec} ثواني ✨`;
+          if (sec <= 6 && sec >= 3) {
+            teaserEl.textContent = 'هانت ي بطيخه 😂🍉';
+          }
+        } else {
+          clearInterval(timer);
+          box.classList.remove('gift-wobble');
+          pill.style.display = 'none';
+          teaserEl.textContent = '';
+
+          const reward = nextMysteryReward();
+          document.getElementById('reward-emoji').textContent = reward.emoji;
+          document.getElementById('reward-title').textContent = reward.title;
+          document.getElementById('reward-desc').textContent = reward.desc;
+          rewardCard.style.display = 'block';
+
+          reward.sound();
+          spawnBurst(reward.burst, reward.id === 'hearts' ? 52 : 34);
+          mysteryBusy = false;
+        }
+      }, 1000);
+    }
+
+    /* ========================
+       5. CATCH THE HEARTS (3 LEVELS)
+       ======================== */
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    let heartsRunning = false;
+    let heartsAnimId = null;
+    let level = 1;
+    let score = 0;
+    let lives = 3;
+    let streak = 0;
+    let basketX = canvas.width / 2;
+    const basketW = 78;
+    const basketH = 26;
+    let items = [];
+    let spawnTimer = 0;
+    let windForce = 0;
+    let windTick = 0;
+
+    const levelConfigs = {
+      1: { target: 12, speedMin: 4.4, speedMax: 6.2, spawnRate: 36, wind: false },
+      2: { target: 16, speedMin: 5.8, speedMax: 7.8, spawnRate: 28, wind: false },
+      3: { target: 20, speedMin: 6.2, speedMax: 8.4, spawnRate: 25, wind: true }
+    };
+
+    function updateHeartsHUD() {
+      document.getElementById('game-level').textContent = level;
+      document.getElementById('game-score').textContent = score;
+      document.getElementById('game-target').textContent = levelConfigs[level].target;
+      document.getElementById('game-lives').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+      document.getElementById('combo-badge').textContent = streak >= 5 ? '🔥 ×2' : '×1';
+      document.getElementById('wind-indicator').style.display = levelConfigs[level].wind ? 'block' : 'none';
+    }
+
+    function moveBasket(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      const relX = ((clientX - rect.left) / rect.width) * canvas.width;
+      basketX = Math.max(basketW / 2, Math.min(canvas.width - basketW / 2, relX));
+    }
+
+    canvas.addEventListener('mousemove', (e) => { if (heartsRunning) moveBasket(e.clientX); });
+    canvas.addEventListener('touchmove', (e) => {
+      if (heartsRunning && e.touches[0]) {
+        e.preventDefault();
+        moveBasket(e.touches[0].clientX);
+      }
+    }, { passive: false });
+    canvas.addEventListener('touchstart', (e) => {
+      if (heartsRunning && e.touches[0]) moveBasket(e.touches[0].clientX);
+    }, { passive: true });
+
+    function startHeartsGame(resetAll = true) {
+      if (resetAll) {
+        level = 1;
+      }
+      score = 0;
+      lives = 3;
+      streak = 0;
+      items = [];
+      spawnTimer = 0;
+      windForce = 0;
+      windTick = 0;
+      heartsRunning = true;
+      document.getElementById('hearts-banner').style.display = 'none';
+      document.getElementById('start-hearts-btn').textContent = 'إعادة المحاولة 🔄';
+      updateHeartsHUD();
+      cancelAnimationFrame(heartsAnimId);
+      loopHearts();
+    }
+
+    function spawnFallingItem() {
+      const cfg = levelConfigs[level];
+      const r = Math.random();
+      let type = 'heart', emoji = '💖', pts = 1;
+      if (r < 0.22) { type = 'bad'; emoji = '💔'; pts = 0; }
+      else if (r < 0.36) { type = 'gold'; emoji = '💛'; pts = 3; }
+      else if (r < 0.56) { type = 'melon'; emoji = '🍉'; pts = 2; }
+
+      items.push({
+        x: 28 + Math.random() * (canvas.width - 56),
+        y: -24,
+        vy: cfg.speedMin + Math.random() * (cfg.speedMax - cfg.speedMin),
+        type,
+        emoji,
+        pts
+      });
+    }
+
+    function loopHearts() {
+      if (!heartsRunning) return;
+      const cfg = levelConfigs[level];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Wind logic ONLY in Level 3
+      if (cfg.wind) {
+        windTick++;
+        windForce = Math.sin(windTick * 0.045) * 3.1;
+        document.getElementById('wind-indicator').textContent =
+          windForce >= 0 ? '🌬️ رياح لليمين! ركّزي يا بطيخة ➡️' : '🌬️ رياح للشمال! ركّزي يا بطيخة ⬅️';
+      } else {
+        windForce = 0;
+      }
+
+      spawnTimer++;
+      if (spawnTimer >= cfg.spawnRate) {
+        spawnTimer = 0;
+        spawnFallingItem();
+      }
+
+      // Draw Basket
+      ctx.fillStyle = '#d63384';
+      ctx.beginPath();
+      ctx.roundRect(basketX - basketW / 2, canvas.height - 42, basketW, basketH, 12);
+      ctx.fill();
+      ctx.font = '20px Cairo';
+      ctx.textAlign = 'center';
+      ctx.fillText('🧺', basketX, canvas.height - 22);
+
+      // Update & Draw Items
+      ctx.font = '28px sans-serif';
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.vy;
+        it.x += windForce;
+        if (it.x < 20) it.x = 20;
+        if (it.x > canvas.width - 20) it.x = canvas.width - 20;
+
+        ctx.fillText(it.emoji, it.x, it.y);
+
+        // Collision with basket
+        const hitY = it.y >= canvas.height - 48 && it.y <= canvas.height - 14;
+        const hitX = Math.abs(it.x - basketX) <= basketW * 0.58;
+
+        if (hitY && hitX) {
+          items.splice(i, 1);
+          if (it.type === 'bad') {
+            lives--;
+            streak = 0;
+            playChime([220, 170], 0.2);
+          } else {
+            streak++;
+            const mult = streak >= 5 ? 2 : 1;
+            score += it.pts * mult;
+            playChime([587.33, 783.99], 0.14);
+          }
+          updateHeartsHUD();
+          continue;
+        }
+
+        if (it.y > canvas.height + 24) {
+          items.splice(i, 1);
+          if (it.type !== 'bad') {
+            streak = 0;
+            updateHeartsHUD();
+          }
+        }
+      }
+
+      // Check Lose
+      if (lives <= 0) {
+        heartsRunning = false;
+        const banner = document.getElementById('hearts-banner');
+        banner.style.display = 'block';
+        banner.innerHTML = 'خسرتي أرواحك يا بطيخة 😂🍉 دوسي إعادة المحاولة وجربي تاني!';
+        return;
+      }
+
+      // Check Level Clear
+      if (score >= cfg.target) {
+        heartsRunning = false;
+        const banner = document.getElementById('hearts-banner');
+        banner.style.display = 'block';
+        if (level < 3) {
+          level++;
+          playChime([523.25, 659.25, 783.99], 0.25);
+          banner.innerHTML = `شطووورة! عدّيتي للمستوى ${level} 🎉<br><button class="btn-primary" style="margin-top:8px;" onclick="startHeartsGame(false)">يلا على المستوى ${level} 🚀</button>`;
+        } else {
+          playChime([523.25, 659.25, 783.99, 1046.5], 0.35);
+          spawnBurst(['🎉', '💖', '🎁', '✨', '🍉'], 45);
+          banner.innerHTML = 'مبرووووك كسبتي التحدي كله! 🥳💖<br><span style="color:#c9184a; font-size:1.12rem;">اختارى حاجه عشان انتى شطورة اوي 🎁✨</span>';
+        }
+        return;
+      }
+
+      heartsAnimId = requestAnimationFrame(loopHearts);
+    }
+
+    /* ========================
+       6. PHOTO JIGSAW PUZZLE (3x3 SWAP)
+       ======================== */
+    const PUZZLE_IMG = "";
+    let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTileIdx = null;
+    let puzzleSolved = false;
+
+    function initPuzzle() {
+      puzzleSolved = false;
+      selectedTileIdx = null;
+      document.getElementById('puzzle-banner').style.display = 'none';
+      document.getElementById('puzzle-preview-overlay').style.backgroundImage = `url('${PUZZLE_IMG}')`;
+
+      // Shuffle until not already solved
+      do {
+        puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5);
+      } while (puzzleOrder.every((v, i) => v === i));
+
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      const grid = document.getElementById('puzzle-grid');
+      grid.innerHTML = '';
+
+      let correctCount = 0;
+      puzzleOrder.forEach((pieceId, slotIdx) => {
+        if (pieceId === slotIdx) correctCount++;
+
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile' + (selectedTileIdx === slotIdx ? ' selected' : '') + (pieceId === slotIdx ? ' correct-glow' : '');
+        const col = pieceId % 3;
+        const row = Math.floor(pieceId / 3);
+        tile.style.backgroundImage = `url('${PUZZLE_IMG}')`;
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+
+        tile.onclick = () => onTileClick(slotIdx);
+        grid.appendChild(tile);
+      });
+
+      const pct = Math.round((correctCount / 9) * 100);
+      const rem = 9 - correctCount;
+      document.getElementById('puzzle-stats').textContent = `${pct}% مكتمل • قطع متبقية: ${rem}`;
+
+      if (correctCount === 9 && !puzzleSolved) {
+        puzzleSolved = true;
+        playChime([523.25, 659.25, 783.99, 1046.5], 0.35);
+        spawnBurst(['🧩', '💖', '✨', '🥰', '❤️'], 38);
+        const b = document.getElementById('puzzle-banner');
+        b.style.display = 'block';
+        b.innerHTML = 'أشطر بطيخة في المجرة! ركّبتي صورتنا صح 100% 🧩💖';
+      }
+    }
+
+    function onTileClick(slotIdx) {
+      if (puzzleSolved) return;
+      if (selectedTileIdx === null) {
+        selectedTileIdx = slotIdx;
+        playChime([520], 0.08);
+        renderPuzzle();
+      } else if (selectedTileIdx === slotIdx) {
+        selectedTileIdx = null;
+        renderPuzzle();
+      } else {
+        const temp = puzzleOrder[selectedTileIdx];
+        puzzleOrder[selectedTileIdx] = puzzleOrder[slotIdx];
+        puzzleOrder[slotIdx] = temp;
+        selectedTileIdx = null;
+        playChime([660], 0.1);
+        renderPuzzle();
+      }
+    }
+
+    function togglePuzzlePreview(show) {
+      document.getElementById('puzzle-preview-overlay').style.display = show ? 'block' : 'none';
+    }
+
+    /* ========================
+       7. TIC-TAC-TOE (X O)
+       ======================== */
+    let xoBoard = Array(9).fill('');
+    let xoOver = false;
+    let xoPlayerScore = 0;
+    let xoAiScore = 0;
+    const winPatterns = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function resetXO() {
+      xoBoard = Array(9).fill('');
+      xoOver = false;
+      document.getElementById('xo-status').textContent = 'دورك يا بطيخة! اختاري مربع ✨';
+      renderXO();
+    }
+
+    function renderXO(winCombo = []) {
+      const grid = document.getElementById('xo-grid');
+      grid.innerHTML = '';
+      xoBoard.forEach((mark, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'xo-cell' +
+          (mark === 'X' ? ' x-mark' : mark === 'O' ? ' o-mark' : '') +
+          (winCombo.includes(idx) ? ' win-cell' : '');
+        cell.textContent = mark === 'X' ? '❌' : mark === 'O' ? '⭕' : '';
+        cell.onclick = () => playXO(idx);
+        grid.appendChild(cell);
+      });
+    }
+
+    function checkXOWinner(board) {
+      for (const p of winPatterns) {
+        const [a, b, c] = p;
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+          return { winner: board[a], combo: p };
+        }
+      }
+      if (!board.includes('')) return { winner: 'draw', combo: [] };
+      return null;
+    }
+
+    function playXO(idx) {
+      if (xoOver || xoBoard[idx] !== '') return;
+      xoBoard[idx] = 'X';
+      playChime([600], 0.09);
+      let res = checkXOWinner(xoBoard);
+      if (res) {
+        finishXO(res);
+        return;
+      }
+      renderXO();
+      document.getElementById('xo-status').textContent = 'حمودي بيفكر... 🤔';
+
+      setTimeout(() => {
+        if (xoOver) return;
+        const empty = xoBoard.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+        if (empty.length === 0) return;
+
+        // Smart-casual AI: win if possible, block 65% of time, else random
+        let move = null;
+        for (const i of empty) {
+          const copy = [...xoBoard]; copy[i] = 'O';
+          if (checkXOWinner(copy)?.winner === 'O') { move = i; break; }
+        }
+        if (move === null && Math.random() < 0.65) {
+          for (const i of empty) {
+            const copy = [...xoBoard]; copy[i] = 'X';
+            if (checkXOWinner(copy)?.winner === 'X') { move = i; break; }
+          }
+        }
+        if (move === null) move = empty[Math.floor(Math.random() * empty.length)];
+
+        xoBoard[move] = 'O';
+        playChime([460], 0.09);
+        res = checkXOWinner(xoBoard);
+        if (res) {
+          finishXO(res);
+        } else {
+          document.getElementById('xo-status').textContent = 'دورك يا قمر ✨';
+          renderXO();
+        }
+      }, 360);
+    }
+
+    function finishXO(res) {
+      xoOver = true;
+      renderXO(res.combo);
+      const status = document.getElementById('xo-status');
+      if (res.winner === 'X') {
+        xoPlayerScore++;
+        document.getElementById('xo-player-score').textContent = xoPlayerScore;
+        status.textContent = 'كسبتي حمودي يا بطيخة! شطورة 😂💖';
+        playChime([523.25, 659.25, 783.99], 0.25);
+        spawnBurst(['💖', '🎉', '🍉'], 20);
+      } else if (res.winner === 'O') {
+        xoAiScore++;
+        document.getElementById('xo-ai-score').textContent = xoAiScore;
+        status.textContent = 'حمودي كسب الجولة دي 😎❤️ جربي تاني!';
+        playChime([392, 330], 0.2);
+      } else {
+        status.textContent = 'تعادل! إحنا الاتنين واحد أصلاً 🫰❤️';
+      }
+    }
+
+    /* ========================
+       8. LIVE ELAPSED TIMER (FEB 6, 2026 -> D / H / M / S ONLY)
+       ======================== */
+    const startDate = new Date('2026-02-06T00:00:00');
+    function updateElapsedTimer() {
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById('t-days').textContent = days;
+      document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('t-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('t-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateElapsedTimer();
+    setInterval(updateElapsedTimer, 1000);
+  </script>
+</body>
+</html>
